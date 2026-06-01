@@ -1,0 +1,430 @@
+/* ================= ROOT ================= */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --accent: #22c55e;
+  --danger: #ef4444;
+
+  --bg: #f1f5f9;
+  --card: rgba(255, 255, 255, 0.7);
+
+  --text: #0f172a;
+  --muted: #64748b;
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 90vh;
+  padding: 60px 20px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 30px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.85),
+    rgba(79, 70, 229, 0.75)
+  );
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Left */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Logo */
+.logo {
+  font-weight: 800;
+  font-size: 18px;
+  color: white;
+  text-decoration: none;
+}
+
+/* Links */
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #c7d2fe;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: 0.25s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #818cf8;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(99,102,241,0.6);
+}
+
+/* Right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  color: #c7d2fe;
+  font-weight: 500;
+}
+
+.nav-btn.primary {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: 0.25s;
+}
+
+.nav-btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(79,70,229,0.4);
+}
+
+.user-name {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+/* ================= CARD ================= */
+.card {
+  width: 100%;
+  max-width: 600px;
+
+  background: var(--card);
+  backdrop-filter: blur(14px);
+
+  border-radius: 18px;
+  padding: 28px;
+
+  border: 1px solid rgba(255,255,255,0.3);
+
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* ================= TEXT ================= */
+.title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Primary */
+.btn.primary {
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  color: white;
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(79,70,229,0.35);
+}
+
+/* Secondary */
+.btn.secondary {
+  background: #111827;
+  color: white;
+}
+
+.btn.secondary:hover {
+  background: #1f2937;
+}
+
+/* Danger */
+.btn.danger {
+  background: var(--danger);
+  color: white;
+}
+
+/* Ghost */
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ================= INPUTS ================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  margin-top: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ================= FLEX ================= */
+.flex {
+  display: flex;
+  gap: 15px;
+}
+
+.flex.center {
+  justify-content: center;
+  align-items: center;
+}
+
+.flex.wrap {
+  flex-wrap: wrap;
+}
+
+/* ================= ELECTION CARD ================= */
+.election-card {
+  width: 100%;
+  max-width: 360px;
+
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+
+  transition: 0.25s;
+}
+
+.election-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ================= CANDIDATE ================= */
+.candidate {
+  margin-top: 10px;
+  padding: 10px 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #f9fafb;
+  border-radius: 10px;
+}
+
+.candidate span {
+  font-weight: 600;
+}
+
+/* Progress */
+.progress {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #818cf8);
+}
+
+/* ================= CANDIDATE FORM ================= */
+.candidate-card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+
+  border-left: 4px solid var(--primary);
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+}
+
+/* ================= HERO ================= */
+.hero {
+  text-align: center;
+  max-width: 800px;
+  margin: auto;
+  padding-top: 60px;
+}
+
+.hero-title {
+  font-size: 52px;
+  font-weight: 800;
+}
+
+.hero-title span {
+  background: linear-gradient(90deg, #4f46e5, #22c55e);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  margin-top: 20px;
+}
+
+/* Buttons */
+.hero-buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* ================= FEATURES ================= */
+.features {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  transition: 0.25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ================= STEPS ================= */
+.steps {
+  margin-top: 100px;
+  text-align: center;
+}
+
+.step-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.step {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+/* ================= CTA ================= */
+.cta {
+  margin-top: 120px;
+  text-align: center;
+}
+
+/* ================= TRUST ================= */
+.trust {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--muted);
+}
+
+/* ================= ANIMATION ================= */
+.fade-in {
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
